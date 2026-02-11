@@ -1,0 +1,27 @@
+# Правильные MIME-типы для JavaScript модулей
+AddType application/javascript .js
+AddType application/javascript .mjs
+AddType text/javascript .js
+AddType text/javascript .mjs
+
+# Для TypeScript (если нужно)
+AddType application/typescript .ts
+AddType application/typescript .tsx
+
+# Для JSON
+AddType application/json .json
+
+# Разрешить кросс-доменные запросы (если нужно)
+<IfModule mod_headers.c>
+  Header set Access-Control-Allow-Origin "*"
+</IfModule>
+
+# Обработка маршрутов для SPA
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule> 

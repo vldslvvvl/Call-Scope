@@ -1,0 +1,11 @@
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="11" cy="11" r="1.46667" transform="rotate(180 11 11)" stroke="#121212" stroke-width="1.5"/>
+<circle cx="16.8667" cy="12.4667" r="1.46667" transform="rotate(180 16.8667 12.4667)" stroke="#121212" stroke-width="1.5"/>
+<circle cx="1.46667" cy="1.46667" r="1.46667" transform="matrix(-1 8.74228e-08 8.74228e-08 1 6.60001 8.06667)" stroke="#121212" stroke-width="1.5"/>
+<path d="M11 7L11 6" stroke="#121212" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M17 9L17 6" stroke="#121212" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M5 14L5 16" stroke="#121212" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M11 16L11 15" stroke="#121212" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M16.8667 16.1333L16.8667 15.4" stroke="#121212" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M5.13333 5.86667L5.13333 6.6" stroke="#121212" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

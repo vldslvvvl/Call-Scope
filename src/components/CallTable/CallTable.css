@@ -1,0 +1,263 @@
+/* Стили для перетаскиваемой строки */
+tr.flex {
+  display: flex;
+  width: max-content;
+  min-height: 58px; /* Минимальная высота для заголовков */
+}
+
+tbody tr.flex {
+  min-height: 95px; /* Минимальная высота для ячеек данных */
+}
+
+/* Стили для Thead и Tbody */
+thead, tbody {
+  display: block;
+  width: max-content;
+}
+
+/* Базовые стили для ячеек */
+th, td {
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+/* Стили для перетаскивания — полностью скрываем оригинальный заголовок */
+th.dragging {
+  z-index: 999 !important;
+  opacity: 0 !important;
+  box-shadow: none;
+}
+
+/* Стили для эффекта перетаскивания */
+.draggable-column {
+  position: relative;
+  transition: background-color 0.2s ease;
+}
+
+.draggable-column:hover {
+  cursor: grab;
+}
+
+.draggable-column:active {
+  cursor: grabbing;
+}
+
+/* Индикатор перетаскивания */
+.drag-indicator {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 100%;
+  width: 2px;
+  background-color: #0177FB;
+  transform: translateY(-50%);
+}
+
+/* Анимация при перетаскивании */
+@keyframes pulse {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+
+.dragging {
+  animation: pulse 1.5s infinite;
+}
+
+/* Скрываем базовый скролл */
+.no-visible-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-visible-scrollbar::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* Стили для объяснений */
+.explanation-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Стили для текста с переполнением */
+.text-with-overflow {
+  position: relative;
+}
+
+.text-last-line-colored {
+  color: #C3CDE0;
+}
+
+/* Новые стили для обрезанного текста - всегда переносим максимум на 2 строки */
+.text-cell-content {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  color: #415170;
+  line-height: 1.2;
+  
+  /* Поддержка для очень длинных строк без пробелов */
+  white-space: normal;
+  
+  /* Улучшенная поддержка для различных языков */
+  text-align: left;
+  direction: ltr;
+  
+  /* Улучшенная поддержка для длинных строк */
+  word-wrap: break-word;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  
+  /* Всегда переносим текст максимум на 2 строки с обрезкой */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Стили для 2-строчного текста с обрезкой */
+.text-cell-two-lines {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-wrap: break-word;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Стили для заголовков колонок - перенос максимум на 3 строки с обрезкой */
+.column-header-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* Переносим только по словам, длинные слова уже обрезаны через JavaScript */
+  word-wrap: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  white-space: normal;
+  line-height: 1.2;
+  hyphens: none;
+}
+
+/* Кастомный курсор для resize колонок - высокий приоритет */
+.resize-cursor-left {
+  cursor: url('data:image/svg+xml;utf8,<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="18" height="18" rx="2" stroke-width="1"/><path d="M4.76355 12.4384L3.03198 10.7063C2.64169 10.316 2.64156 9.68316 3.03168 9.29261L4.76085 7.56152" stroke="%230177FB" stroke-width="1.5" stroke-linecap="round"/><circle cx="10.0001" cy="9.99993" r="2.23076" fill="%230177FB"/><path d="M15.2365 7.56152L16.968 9.29354C17.3583 9.68393 17.3584 10.3167 16.9683 10.7073L15.2391 12.4384" stroke="%230177FB" stroke-width="1.5" stroke-linecap="round"/></svg>') 10 10, col-resize !important;
+}
+
+.resize-cursor-right {
+  cursor: url('data:image/svg+xml;utf8,<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="18" height="18" rx="2" stroke-width="1"/><path d="M4.76355 12.4384L3.03198 10.7063C2.64169 10.316 2.64156 9.68316 3.03168 9.29261L4.76085 7.56152" stroke="%230177FB" stroke-width="1.5" stroke-linecap="round"/><circle cx="10.0001" cy="9.99993" r="2.23076" fill="%230177FB"/><path d="M15.2365 7.56152L16.968 9.29354C17.3583 9.68393 17.3584 10.3167 16.9683 10.7073L15.2391 12.4384" stroke="%230177FB" stroke-width="1.5" stroke-linecap="round"/></svg>') 10 10, col-resize !important;
+}
+
+.resize-cursor-up-down {
+  cursor: url('data:image/svg+xml;utf8,<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="18" height="18" rx="2" stroke-width="1"/><path d="M7.56152 4.76355L9.29354 3.03198C9.68393 2.64169 10.3167 2.64156 10.7073 3.03168L12.4384 4.76085" stroke="%230177FB" stroke-width="1.5" stroke-linecap="round"/><circle cx="9.99993" cy="10.0001" r="2.23076" fill="%230177FB"/><path d="M12.4384 15.2365L10.7063 16.968C10.316 17.3583 9.68316 17.3584 9.29261 16.9683L7.56152 15.2391" stroke="%230177FB" stroke-width="1.5" stroke-linecap="round"/></svg>') 10 10, row-resize !important;
+}
+
+/* Переопределяем grab курсор для зон resize */
+.resize-cursor-left * {
+  cursor: inherit !important;
+}
+
+.resize-cursor-right * {
+  cursor: inherit !important;
+}
+
+.resize-cursor-up-down * {
+  cursor: inherit !important;
+}
+
+/* Стили для кнопки с точками в заголовке колонки */
+.group:hover .opacity-0 {
+  opacity: 1 !important;
+}
+
+/* Плавное появление кнопки при наведении */
+.group .opacity-0 {
+  transition: opacity 0.2s ease-in-out;
+}
+
+/* Обеспечиваем, чтобы кнопка была видна при наведении на заголовок */
+.group:hover .group-hover\:opacity-100 {
+  opacity: 1 !important;
+}
+
+/* Стили для заголовка колонки */
+.group .whitespace-nowrap {
+  white-space: nowrap;
+}
+
+.group .overflow-hidden {
+  overflow: hidden;
+}
+
+.group .text-ellipsis {
+  text-overflow: ellipsis;
+}
+
+/* Обеспечиваем, чтобы кнопка не сжималась */
+.flex-shrink-0 {
+  flex-shrink: 0;
+}
+
+/* Кастомный скроллбар для всех секций */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #0177FB #F6F6F6;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #F6F6F6;
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #0177FB;
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #0159C7;
+}
+
+/* Стили для кнопки с точками в заголовке колонки */
+.group .opacity-0 {
+  transition: opacity 0.2s ease-in-out;
+}
+
+.group:hover .opacity-0 {
+  opacity: 1 !important;
+}
+
+/* Стили для кнопки поверх текста в заголовке таблицы */
+.group .absolute.z-10 {
+  background-color: #EFF6FF;
+  border: 1px solid #D9E7FF;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.group:hover .absolute.z-10 {
+  background-color: #EFF6FF;
+}
+
+/* Force resize cursor on entire header row when any resize zone is active */
+.header-row-resizing,
+.header-row-resizing * {
+  cursor: url('data:image/svg+xml;utf8,<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="18" height="18" rx="2" stroke-width="1"/><path d="M4.76355 12.4384L3.03198 10.7063C2.64169 10.316 2.64156 9.68316 3.03168 9.29261L4.76085 7.56152" stroke="%230177FB" stroke-width="1.5" stroke-linecap="round"/><circle cx="10.0001" cy="9.99993" r="2.23076" fill="%230177FB"/><path d="M15.2365 7.56152L16.968 9.29354C17.3583 9.68393 17.3584 10.3167 16.9683 10.7073L15.2391 12.4384" stroke="%230177FB" stroke-width="1.5" stroke-linecap="round"/></svg>') 10 10, col-resize !important;
+}
+
+/* Контейнер для тени колонки при hover */
+.column-shadow-container {
+  position: relative;
+}

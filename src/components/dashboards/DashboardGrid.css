@@ -1,0 +1,125 @@
+/* React Grid Layout styles */
+.react-grid-layout {
+  position: relative;
+}
+
+.react-grid-item {
+  transition: all 200ms ease;
+  transition-property: left, top;
+}
+
+.react-grid-item.cssTransforms {
+  transition-property: transform;
+}
+
+.react-grid-item.resizing {
+  z-index: 1;
+  will-change: width, height;
+}
+
+.react-grid-item.react-draggable-dragging {
+  transition: none;
+  z-index: 3;
+  will-change: transform;
+  opacity: 0.9;
+}
+
+.react-grid-item.dropping {
+  visibility: hidden;
+}
+
+.react-grid-item > .react-resizable-handle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.react-grid-item:hover > .react-resizable-handle {
+  opacity: 1;
+}
+
+.react-grid-item > .react-resizable-handle::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #0177FB;
+  border-bottom: 2px solid #0177FB;
+  border-radius: 0 0 2px 0;
+}
+
+.react-grid-item > .react-resizable-handle-se {
+  bottom: 0;
+  right: 0;
+  cursor: se-resize;
+}
+
+.react-grid-item > .react-resizable-handle-sw {
+  bottom: 0;
+  left: 0;
+  cursor: sw-resize;
+}
+
+.react-grid-item > .react-resizable-handle-sw::after {
+  right: auto;
+  left: 3px;
+  border-right: none;
+  border-left: 2px solid #0177FB;
+}
+
+.react-grid-item > .react-resizable-handle-nw {
+  top: 0;
+  left: 0;
+  cursor: nw-resize;
+}
+
+.react-grid-item > .react-resizable-handle-nw::after {
+  right: auto;
+  left: 3px;
+  bottom: auto;
+  top: 3px;
+  border-right: none;
+  border-bottom: none;
+  border-left: 2px solid #0177FB;
+  border-top: 2px solid #0177FB;
+}
+
+.react-grid-item > .react-resizable-handle-ne {
+  top: 0;
+  right: 0;
+  cursor: ne-resize;
+}
+
+.react-grid-item > .react-resizable-handle-ne::after {
+  bottom: auto;
+  top: 3px;
+  border-bottom: none;
+  border-top: 2px solid #0177FB;
+}
+
+/* Placeholder when dragging/resizing */
+.react-grid-item.react-grid-placeholder {
+  background: #0177FB;
+  opacity: 0.2;
+  border-radius: 10px;
+  transition-duration: 100ms;
+  z-index: 2;
+}
+
+/* Widget container in edit mode */
+.widget-editing {
+  box-shadow: 0 0 0 2px #0177FB33;
+}
+
+/* Drag handle cursor */
+.widget-drag-handle {
+  cursor: grab;
+}
+
+.widget-drag-handle:active {
+  cursor: grabbing;
+}
